@@ -1,0 +1,68 @@
+(venv) nikunjgupta@Nikunjs-MacBook-Pro aqi_lstm_demo % python train_demo.py --csv processed_aqi_data.csv
+Loading CSV: processed_aqi_data.csv
+Dataset rows: 219125
+Locations: 5 -> ['Delhi', 'Faridabad', 'Ghaziabad', 'Gurgaon', 'Noida']
+
+Traffic feature stats:
+count    219125.000000
+mean          0.333705
+std           0.140828
+min           0.016000
+25%           0.227986
+50%           0.332067
+75%           0.435926
+max           0.934181
+
+Sample rows:
+            timestamp location_name         AQI      PM2.5        PM10        NO2        CO   traffic
+0 2019-01-01 00:00:00         Delhi  221.629670  75.196148  108.281832  24.943655  0.598089  0.399082
+1 2019-01-01 01:00:00         Delhi  211.475071  65.451836  110.226722  21.877824  1.040468  0.386480
+2 2019-01-01 02:00:00         Delhi   76.601125  24.225843   44.680995  24.014983  0.435431  0.180821
+3 2019-01-01 03:00:00         Delhi  211.063608  65.056997  106.661734  46.650006  0.641405  0.408145
+4 2019-01-01 04:00:00         Delhi  216.742773  70.506701  113.304567  45.782184  0.634266  0.428871
+
+Target mode: current
+
+======================================================================
+Training Mode A - Time Pattern Baseline
+Features: ['hour_sin', 'hour_cos', 'month_sin', 'month_cos', 'is_weekend']
+======================================================================
+Sequences: train=153265, val=32870, test=32870
+Epoch 01/12 | train_loss=0.02743 | val_loss=0.02085
+Epoch 02/12 | train_loss=0.01738 | val_loss=0.02090
+Epoch 03/12 | train_loss=0.01732 | val_loss=0.02085
+Epoch 04/12 | train_loss=0.01729 | val_loss=0.02085
+Epoch 05/12 | train_loss=0.01732 | val_loss=0.02094
+Epoch 06/12 | train_loss=0.01731 | val_loss=0.02100
+Epoch 07/12 | train_loss=0.01732 | val_loss=0.02081
+Epoch 08/12 | train_loss=0.01729 | val_loss=0.02089
+Epoch 09/12 | train_loss=0.01727 | val_loss=0.02092
+Epoch 10/12 | train_loss=0.01729 | val_loss=0.02093
+Epoch 11/12 | train_loss=0.01727 | val_loss=0.02090
+Epoch 12/12 | train_loss=0.01727 | val_loss=0.02080
+
+======================================================================
+Training Mode B - Baseline + Estimated Traffic
+Features: ['hour_sin', 'hour_cos', 'month_sin', 'month_cos', 'is_weekend', 'traffic']
+======================================================================
+Sequences: train=153265, val=32870, test=32870
+Epoch 01/12 | train_loss=0.03168 | val_loss=0.01952
+Epoch 02/12 | train_loss=0.01140 | val_loss=0.00451
+Epoch 03/12 | train_loss=0.00352 | val_loss=0.00282
+Epoch 04/12 | train_loss=0.00278 | val_loss=0.00255
+Epoch 05/12 | train_loss=0.00245 | val_loss=0.00300
+Epoch 06/12 | train_loss=0.00231 | val_loss=0.00230
+Epoch 07/12 | train_loss=0.00222 | val_loss=0.00224
+Epoch 08/12 | train_loss=0.00214 | val_loss=0.00222
+Epoch 09/12 | train_loss=0.00210 | val_loss=0.00222
+Epoch 10/12 | train_loss=0.00207 | val_loss=0.00233
+Epoch 11/12 | train_loss=0.00203 | val_loss=0.00214
+Epoch 12/12 | train_loss=0.00200 | val_loss=0.00221
+
+======================================================================
+Final Test Metrics
+======================================================================
+Mode A - Time Pattern Baseline: RMSE=45.82, MAE=35.36, R2=0.624
+Mode B - Baseline + Estimated Traffic: RMSE=14.61, MAE=10.63, R2=0.962
+
+Traffic feature RMSE improvement: 68.12%
